@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b2838">
+<meta name="description" content="ألعاب عربية ممتعة للجمعات والمناسبات">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>لمّة حروف - ألعاب عربية للجمعات والمناسبات</title>
+<style>
+
+:root{
+ --cream:#f7f0e5;--paper:#fffaf1;--wine:#702d40;--wine2:#8c4052;
+ --olive:#66734b;--olive2:#879365;--gold:#c69b51;--ink:#342a27;
+ --muted:#81766c;--line:#e7d9c5;--shadow:0 12px 35px #4b2c2512;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 10% 5%,#eee2cf 0,transparent 28%),var(--cream);color:var(--ink);font-family:'Cairo',Tahoma,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{background:linear-gradient(120deg,#5e2536,#82394d);color:#fff;padding:16px 4vw;display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:0 5px 22px #4a1f3025}
+.brand{display:flex;align-items:center;gap:13px}
+.brandmark{width:48px;height:48px;border:1px solid #d6b36e;border-radius:15px;display:grid;place-items:center;font-size:27px;color:#f1d99e;background:#ffffff12}
+.brand h1{font-family:'Amiri',serif;font-size:clamp(23px,3vw,34px);margin:0;line-height:1.15}
+.brand p{margin:3px 0 0;color:#f0dfd1;font-size:12px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+button{border:0;border-radius:12px;padding:10px 16px;font-weight:800;transition:.18s transform,.18s opacity}
+button:hover{transform:translateY(-1px)}
+button:active{transform:scale(.98)}
+.btn-light{background:#fff5e8;color:var(--wine)}
+.btn-outline{background:transparent;border:1px solid #d7bd91;color:#fff}
+.btn-primary{background:var(--wine);color:white}
+.btn-olive{background:var(--olive);color:#fff}
+.btn-gold{background:var(--gold);color:#342a20}
+.btn-soft{background:#f1e6d6;color:var(--wine)}
+.btn-danger{background:#a94443;color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+main{max-width:1500px;margin:auto;padding:25px 4vw 55px}
+.screen{display:none}.screen.active{display:block}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}
+.eyebrow{color:var(--olive);font-weight:900;font-size:12px;letter-spacing:.5px}
+h2{font-family:'Amiri',serif;color:var(--wine);font-size:clamp(27px,3vw,38px);margin:2px 0}
+.sub{color:var(--muted);margin:0;font-size:14px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(17px,2.5vw,28px);box-shadow:var(--shadow);margin-bottom:18px}
+.panel h3{color:var(--wine);margin:0 0 15px;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
+label{font-weight:800;font-size:14px}
+input,select,textarea{width:100%;border:1px solid #dfd0bc;background:#fffdf8;border-radius:11px;padding:11px 13px;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c69b5120}
+textarea{min-height:100px;resize:vertical}
+.team-editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.team-row{background:#f8f0e5;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:1fr 75px 65px;gap:9px;align-items:center}
+.team-row input{min-width:0}
+.team-row input[type=color]{padding:4px;height:44px}
+.small-note{font-size:12px;color:var(--muted)}
+.radio-line{display:flex;gap:10px;flex-wrap:wrap}
+.choice{display:flex;gap:8px;align-items:center;padding:11px 14px;border:1px solid var(--line);background:#fffdf8;border-radius:12px;font-weight:700}
+.choice input{width:auto;accent-color:var(--wine)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.game-scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.score-card{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--team,#879365);border-radius:17px;padding:13px;box-shadow:var(--shadow);text-align:center}
+.score-name{font-weight:900;font-size:clamp(14px,1.5vw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score-num{font-size:clamp(30px,4vw,43px);font-weight:900;color:var(--wine);line-height:1.35}
+.score-controls{display:flex;justify-content:center;gap:7px}
+.score-controls button{padding:6px 12px;min-width:42px}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+.challenge-panel{text-align:center;min-height:410px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden}
+.challenge-panel:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,#ead8b8 0,transparent 50%);opacity:.35;pointer-events:none}
+.game-label{position:relative;color:var(--olive);font-weight:900;background:#e9eddf;padding:6px 15px;border-radius:30px;font-size:13px}
+.challenge-title{position:relative;font-family:'Amiri',serif;color:var(--wine);font-size:clamp(28px,4vw,46px);line-height:1.55;margin:18px auto;max-width:900px}
+.challenge-detail{position:relative;color:var(--muted);font-size:clamp(15px,1.8vw,19px);max-width:850px;line-height:1.9}
+.word-trio{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative;margin:12px}
+.word-chip{background:#f2e6d2;border:1px solid #dfc99f;color:var(--wine);padding:12px 22px;border-radius:14px;font-size:clamp(20px,2.4vw,28px);font-weight:900}
+.timer-wrap{position:relative;width:min(210px,45vw);height:min(210px,45vw);margin:4px auto 12px;display:none}
+.timer-wrap.visible{display:block}
+.timer-svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer-bg{fill:none;stroke:#eadfce;stroke-width:9}
+.timer-progress{fill:none;stroke:var(--olive);stroke-width:9;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:0;transition:stroke-dashoffset .25s linear,stroke .2s}
+.timer-number{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(48px,6vw,66px);font-weight:900;color:var(--wine);font-variant-numeric:tabular-nums}
+.timer-wrap.warning .timer-progress{stroke:#db8c35}.timer-wrap.danger .timer-progress{stroke:#b74742}.timer-wrap.danger .timer-number{color:#b74742}
+.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;position:relative}
+.side-panel{display:flex;flex-direction:column;gap:12px}
+.side-panel .panel{margin:0}
+.side-panel button{width:100%;margin-top:8px}
+.game-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:17px}
+.game-nav button{flex:1;min-width:145px}
+.hidden-word{filter:blur(13px);user-select:none}
+.reveal-answer{background:#edf0e5;border:1px dashed var(--olive);padding:12px 17px;border-radius:12px;color:var(--olive);font-weight:900;position:relative;margin-top:12px}
+.game-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.game-tile{background:#fffaf1;border:1px solid var(--line);border-radius:16px;padding:15px;text-align:right}
+.game-tile strong{display:block;color:var(--wine);font-size:17px;margin:5px 0}
+.game-tile span{font-size:12px;color:var(--muted)}
+.game-tile.selected{outline:3px solid #c69b5166;border-color:var(--gold)}
+.custom-list{display:grid;gap:8px;margin-top:12px}
+.custom-item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f8f0e5;padding:10px 12px;border-radius:10px}
+.custom-item span{overflow-wrap:anywhere}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#352b28;color:white;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:10;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.final-wrap{text-align:center;padding:35px 15px}
+.crown{font-size:62px}
+.winners{max-width:750px;margin:20px auto;display:grid;gap:10px}
+.winner-row{display:grid;grid-template-columns:60px 1fr auto;align-items:center;text-align:right;background:#fffaf1;border:1px solid var(--line);border-radius:15px;padding:13px 18px;font-weight:900}
+.winner-row:first-child{border:2px solid var(--gold);background:#fbf1d9}
+.rank{font-family:'Amiri',serif;font-size:27px;color:var(--gold)}
+.footer{text-align:center;color:#948779;font-size:12px;padding:20px}
+@media(max-width:850px){.game-layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.game-scores{grid-template-columns:repeat(2,minmax(0,1fr))}.game-picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){main{padding:18px 4vw 35px}.topbar{align-items:flex-start}.brand p{display:none}.grid,.team-editor{grid-template-columns:1fr}.team-row{grid-template-columns:1fr 65px 55px}.game-picker{grid-template-columns:1fr 1fr}.side-panel{grid-template-columns:1fr 1fr}.challenge-panel{min-height:370px}.top-actions button{padding:8px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="brandmark">✦</div><div><h1>لمّة حروف</h1><p>ألعاب عربية للجمعات والمناسبات</p></div></div>
+ <div class="top-actions">
+  <button class="btn-outline" id="soundToggle">🔊 الصوت يعمل</button>
+  <button class="btn-outline" id="contentOpen">إدارة المحتوى</button>
+  <button class="btn-light" id="resetSession">إعادة ضبط الجلسة</button>
+ </div>
+</header>
+<main>
+<section id="setupScreen" class="screen active">
+ <div class="section-head"><div><div class="eyebrow">أهلاً بكم في لَمّتكم</div><h2>جهّزوا جلستكم وابدؤوا المرح</h2><p class="sub">اختاروا الفرق وطريقة اللعب، ثم اتركوا الحروف تصنع الحكاية.</p></div></div>
+ <div class="grid">
+  <div class="panel">
+   <h3>١. الفرق المشاركة</h3>
+   <div class="field"><label for="teamCount">عدد الفرق</label><select id="teamCount"><option value="2">فريقان</option><option value="3">ثلاثة فرق</option><option value="4">أربعة فرق</option></select></div>
+   <div id="teamEditor" class="team-editor"></div>
+  </div>
+  <div class="panel">
+   <h3>٢. إعدادات المؤقت</h3>
+   <div class="field"><label for="defaultDuration">المدة الافتراضية للألعاب السريعة</label><select id="defaultDuration"><option value="0" selected>حسب المدة الافتراضية لكل لعبة</option><option value="15">15 ثانية</option><option value="20">20 ثانية</option><option value="30">30 ثانية</option><option value="45">45 ثانية</option><option value="60">60 ثانية</option></select></div>
+   <p class="small-note">يمكن تعديل مؤقت كل لعبة من الإعدادات هنا. المدد الافتراضية: بدون نقاط 30 ثانية، الرسالة السرية 45 ثانية، مرادف ولا أسهل 20 ثانية.</p>
+   <h3 style="margin-top:20px">٣. طريقة اللعب</h3>
+   <div class="radio-line">
+    <label class="choice"><input type="radio" name="mode" value="mix" checked> الجولات المتنوعة</label>
+    <label class="choice"><input type="radio" name="mode" value="single"> لعبة محددة</label>
+   </div>
+   <div class="field" id="singleGameField" style="display:none;margin-top:13px"><label for="singleGame">اختاروا اللعبة</label><select id="singleGame"></select></div>
+   <div class="actions"><button class="btn-primary" id="startSession">ابدؤوا اللعب ←</button></div>
+  </div>
+ </div>
+ <div class="panel"><h3>الألعاب الست</h3><div class="game-picker" id="gamePicker"></div></div>
+</section>
+
+<section id="gameScreen" class="screen">
+ <div class="section-head"><div><div class="eyebrow">ساحة التحدّي</div><h2 id="roundHeading">الجولة الأولى</h2><p class="sub" id="roundSub">اختاروا فريقاً وابدؤوا التحدّي</p></div><button class="btn-soft" id="backSetup">إعدادات الجلسة</button></div>
+ <div class="game-scores" id="scoreboard"></div>
+ <div class="game-layout">
+  <div class="panel challenge-panel">
+   <div class="game-label" id="gameLabel">اللعبة</div>
+   <div class="timer-wrap" id="timerWrap">
+    <svg class="timer-svg" viewBox="0 0 100 100"><circle class="timer-bg" cx="50" cy="50" r="45"></circle><circle class="timer-progress" id="timerProgress" cx="50" cy="50" r="45"></circle></svg>
+    <div class="timer-number" id="timerNumber">30</div>
+   </div>
+   <div class="challenge-title" id="challengeTitle">استعدّوا للتحدّي!</div>
+   <div class="challenge-detail" id="challengeDetail">اضغطوا على تبديل البطاقة لعرض أول تحدٍّ.</div>
+   <div id="wordTrio" class="word-trio"></div>
+   <div id="answerArea"></div>
+   <div class="timer-controls" id="timerControls" style="display:none">
+    <button class="btn-olive" id="timerStart">ابدأ</button><button class="btn-soft" id="timerPause">إيقاف مؤقت</button><button class="btn-soft" id="timerReset">إعادة ضبط الوقت</button>
+   </div>
+   <div class="actions" style="justify-content:center;position:relative">
+    <button class="btn-soft" id="optionalTimer" style="display:none">⏱ تفعيل مؤقت ٤٥ ثانية</button>
+    <button class="btn-gold" id="wrongDot" style="display:none">زلّة نقطة! • -1</button>
+    <button class="btn-soft" id="revealWord" style="display:none">إظهار أمثلة للإجابة</button>
+    <button class="btn-soft" id="showAnswer">👁 عرض الإجابة</button>
+    <button class="btn-olive" id="answerCorrect">✓ صح (+1)</button>
+    <button class="btn-danger" id="answerWrong">✕ خطأ (بدون نقطة)</button>
+   </div>
+   <div class="game-nav"><button class="btn-primary" id="nextCard">تبديل البطاقة</button><button class="btn-olive" id="nextRound">الجولة التالية ←</button></div>
+  </div>
+  <aside class="side-panel">
+   <div class="panel"><h3>إدارة الجولة</h3><div class="field"><label for="activeTeam">الفريق الذي يلعب الآن</label><select id="activeTeam"></select></div><p class="small-note">امنحوا نقطة للفريق الفائز بعد اتفاق الحضور أو التصويت.</p><button class="btn-gold" id="awardPoint">⭐ إضافة نقطة للفريق</button></div>
+   <div class="panel"><h3>التنقّل</h3><button class="btn-soft" id="manageFromGame">إضافة أسئلة ومواقف</button><button class="btn-danger" id="finishSession">إنهاء الجلسة والتتويج</button></div>
+  </aside>
+ </div>
+</section>
+
+<section id="contentScreen" class="screen">
+ <div class="section-head"><div><div class="eyebrow">محتوى من روح العائلة</div><h2>أضيفوا لمستكم الخاصة</h2><p class="sub">تُحفظ الإضافات على هذا الجهاز وتظهر ضمن بطاقات اللعبة المناسبة.</p></div><button class="btn-soft" id="contentBack">العودة</button></div>
+ <div class="panel">
+  <div class="grid">
+   <div class="field"><label for="contentGame">اللعبة</label><select id="contentGame"></select></div>
+   <div class="field"><label for="contentText">نص البطاقة / السؤال</label><input id="contentText" placeholder="اكتبوا الكلمة أو الموقف أو بداية المثل"></div>
+  </div>
+  <div class="field"><label for="contentExtra">تفاصيل إضافية أو الإجابة (اختياري)</label><textarea id="contentExtra" placeholder="مثال: الإجابة، أو أمثلة للمرادفات، أو ملاحظة للمقدّم"></textarea></div>
+  <button class="btn-primary" id="addContent">＋ حفظ البطاقة</button>
+  <div id="customList" class="custom-list"></div>
+ </div>
+</section>
+
+<section id="finalScreen" class="screen">
+ <div class="panel final-wrap"><div class="crown">🏆</div><div class="eyebrow">ختام اللمّة</div><h2>أحسنتم! كانت جولة مليئة بالحروف والضحكات</h2><p class="sub">هذا ترتيب الفرق والنتيجة النهائية</p><div class="winners" id="finalRanks"></div><div class="actions" style="justify-content:center"><button class="btn-primary" id="playAgain">جلسة جديدة</button><button class="btn-soft" id="finalToSetup">العودة للإعدادات</button></div></div>
+</section>
+</main>
+<div class="footer">لمّة حروف ✦ لعبة تجمعنا على اللغة والمرح</div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const GAME_INFO=[
+ {id:'dots',name:'بدون نقاط',desc:'تحدّوا أنفسكم في الوصف والكلمات دون أي حرف منقوط.',timer:true,icon:'✍️'},
+ {id:'secret',name:'الرسالة السرية',desc:'صفوا الكلمة لفريقكم دون نطقها أو نطق جذرها.',timer:true,icon:'🤫'},
+ {id:'syn',name:'مرادف ولا أسهل',desc:'استبدلوا الكلمة المتداولة بلفظ فصيح جميل.',timer:true,icon:'📚'},
+ {id:'dipl',name:'الرد الدبلوماسي الفصيح',desc:'موقف طريف، وردّ فصيح يضحك الحضور.',timer:false,icon:'🎙️'},
+ {id:'story',name:'حكاية من 3 كلمات',desc:'ثلاث كلمات، وقصة قصيرة من خيالكم.',timer:false,icon:'📖'},
+ {id:'proverb',name:'الأمثال الناقصة',desc:'أكملوا المثل العربي المعروف.',timer:false,icon:'🧩'}
+];
+const BANK={
+ dots:[
+  ['صف شيئاً نستخدمه لفتح الباب دون استعمال أي حرف منقوط','مفتاح'],['اذكر شيئاً نأكله في الإفطار دون حرف منقوط','تمر'],['صف مكاناً نجتمع فيه دون حرف منقوط','مجلس'],['اذكر شيئاً نراه في السماء دون حرف منقوط','قمر'],['صف شيئاً نلبسه في القدم دون حرف منقوط','حذاء'],['اذكر فعلاً نفعله عند التحية دون حرف منقوط','سلام'],['صف شيئاً نشربه ساخناً دون حرف منقوط','قهوة'],['اذكر شيئاً في المطبخ دون حرف منقوط','ملعقة'],['صف وسيلة نقل دون حرف منقوط','سيارة'],['اذكر شيئاً نضعه على الطاولة دون حرف منقوط','كتاب'],['صف طائراً دون حرف منقوط','حمام'],['اذكر شيئاً نراه في البحر دون حرف منقوط','سمك'],['صف شعوراً جميلاً دون حرف منقوط','حب'],['اذكر شيئاً نستخدمه للكتابة دون حرف منقوط','قلم'],['صف وقتاً من اليوم دون حرف منقوط','عصر'],['اذكر شيئاً نقدمه للضيف دون حرف منقوط','تمر'],['صف مكاناً فيه أشجار دون حرف منقوط','حديقة'],['اذكر شيئاً نستخدمه عند المطر دون حرف منقوط','مظلة']]
+ .map(x=>({text:x[0],extra:x[1]})),
+ secret:['فنجان القهوة','المجلس العائلي','هدية العيد','صينية الحلوى','رحلة البر','ليلة العيد','طبق الهريس','المبخرة','التمر العماني','صوت المطر','صورة جماعية','زينة الاحتفال','بطاقة الدعوة','جلسة السمر','شجرة العائلة','المسابقة الثقافية','الضيافة','الكعكة'].map(x=>({text:x})),
+ syn:[
+ ['جميل','حَسَن، بديع، رائع'],['سريع','عاجل، خاطف، حثيث'],['غاضب','ساخط، مستاء، حانق'],['فرحان','مسرور، مبتهج، جذلان'],['ذكي','فَطِن، لَمّاح، نبيه'],['كبير','ضخم، عظيم، فسيح'],['صغير','ضئيل، يسير، متناهٍ'],['هادئ','ساكن، وادع، رزين'],['كريم','جواد، سخي، سمح'],['شجاع','مقدام، باسل، جسور'],['متعب','مجهد، مرهق، كليل'],['نظيف','طاهر، نقي، نظيف'],['قديم','عتيق، أثري، سالف'],['مضحك','طريف، ظريف، مسلّ'],['غريب','عجيب، غير مألوف، مستغرب'],['سعيد','هنيء، مسرور، قرير'],['قوي','متين، شديد، صلب'],['هادية','لطيفة، رقيقة، وديعة']]
+ .map(x=>({text:x[0],extra:x[1]})),
+ dipl:[
+ 'وصلت إلى المناسبة متأخراً، والجميع يسألك عن السبب. ماذا تقول؟','أعدّ أحدهم طبقاً جديداً ولم ينجح كثيراً، ثم سألك عن رأيك. كيف تجامله بذكاء؟','نسيت اسم شخص تعرفه جيداً، وهو يناديك بحماس. كيف تنقذ الموقف؟','أصرّ قريبك على أن تتناول طبقاً ثالثاً رغم شبعك. ما ردك؟','اختلف اثنان حول أفضل فريق رياضي، وطلبا منك الحكم. ماذا تقول؟','التقط أحدهم صورة جماعية وأنت مغمض العينين، ثم نشرها. كيف ترد؟','سألك طفل سؤالاً محرجاً أمام الجميع. كيف تجيبه بلطف؟','قال لك أحدهم: تغيّرت كثيراً! ما الرد الفصيح الظريف؟','أرسل قريبك رسالة طويلة جداً في مجموعة العائلة. كيف تشكره؟','قدّم لك أحدهم هدية مكررة لديك. كيف تعبّر عن سعادتك؟','دخلت مجلساً ونسيت لماذا جئت. كيف تعلن ذلك بأناقة؟','أخبرك أحدهم أن طبخك يحتاج إلى تحسين. ما ردك الدبلوماسي؟','فزت في لعبة وكان خصمك واثقاً من الفوز. ماذا تقول؟','طلب منك الجميع إلقاء كلمة مرتجلة. كيف تبدأ؟','سألك أحدهم: متى ستتزوج؟ أو متى ستنجب؟ كيف تغيّر الموضوع؟','وصلت إلى المكان الخطأ في المناسبة. كيف تشرح الأمر؟','أخذ أحدهم آخر قطعة حلوى ثم نظر إليك. ماذا تقول؟','قال لك صديق: سأخبرك سراً، ثم نسيه. كيف ترد؟'
+ ].map(x=>({text:x})),
+ story:['مظلة','جمل','رسالة','قمر','فنجان','مفتاح','حديقة','بالون','بحر','ساعة','قطار','نجمة','كعكة','حذاء','عصفور','صندوق','مطر','مرآة','نخلة','قبعة','مصباح','قطة','هدية','سفينة','كتاب','ريحان','درّاجة','سحابة','جرس','فراشة'].map(x=>({text:x})),
+ proverb:[
+ ['الصديق وقت...','الضيق'],['من جدّ وجد، ومن زرع...','حصد'],['يد واحدة لا...','تصفّق'],['درهم وقاية خير من...','قنطار علاج'],['الوقت كالسيف إن لم تقطعه...','قطعك'],['ربّ أخ لك لم تلده...','أمك'],['على قدر أهل العزم تأتي...','العزائم'],['لكل جواد...','كبوة'],['إذا كان الكلام من فضة فالسكوت من...','ذهب'],['في التأني...','السلامة'],['من شبّ على شيء...','شاب عليه'],['الطيور على أشكالها...','تقع'],['كما تدين...','تدان'],['ما كل ما يلمع...','ذهب'],['القناعة كنز...','لا يفنى'],['مصائب قوم عند قوم...','فوائد'],['من حفر حفرة لأخيه...','وقع فيها'],['اتقِ شر الحليم إذا...','غضب']
+ ].map(x=>({text:x[0],extra:x[1]}))
+};
+const DEFAULTS={teams:[{name:'فريق النخيل',color:'#758257',icon:'🌴',score:0},{name:'فريق اللؤلؤ',color:'#9a5361',icon:'🐚',score:0}],duration:0,mode:'mix',single:'dots',custom:[],muted:false,round:1};
+let state={...DEFAULTS,teams:DEFAULTS.teams.map(x=>({...x})),custom:[],deck:[],currentGame:'dots',currentCard:null,remaining:30,timerTotal:30,timerRunning:false,timerId:null,optionalTimer:false,answerShown:false,scoredThisCard:false,cardIndex:0};
+const $=id=>document.getElementById(id);
+function save(){const data={teams:state.teams,duration:state.duration,mode:state.mode,single:state.single,custom:state.custom,muted:state.muted,round:state.round};localStorage.setItem('lammet_horouf_v1',JSON.stringify(data))}
+function load(){try{const d=JSON.parse(localStorage.getItem('lammet_horouf_v1'));if(d){Object.assign(state,d);if(!Array.isArray(state.teams)||state.teams.length<2)state.teams=DEFAULTS.teams.map(x=>({...x}));}}catch(e){}}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+let audioCtx=null;
+function sound(type='click'){if(state.muted)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);let f=type==='point'?660:type==='end'?220:type==='tick'?480:360;let dur=type==='end'?.32:type==='point'?.16:.055;o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(type==='tick'?.018:.025,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+dur);o.start();o.stop(audioCtx.currentTime+dur);}catch(e){}}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');}
+function renderTeamsEditor(){const n=+$('teamCount').value;const holder=$('teamEditor');holder.innerHTML='';for(let i=0;i<n;i++){const t=state.teams[i]||{name:`الفريق ${i+1}`,color:['#758257','#9a5361','#b18a48','#587d8a'][i],icon:['🌴','🐚','⭐','🪔'][i]};holder.insertAdjacentHTML('beforeend',`<div class="team-row"><input aria-label="اسم الفريق ${i+1}" data-team-name="${i}" value="${esc(t.name)}"><input type="color" aria-label="لون الفريق" data-team-color="${i}" value="${t.color}"><input aria-label="رمز الفريق" data-team-icon="${i}" maxlength="3" value="${esc(t.icon)}"></div>`)}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderGamePicker(){ $('gamePicker').innerHTML=GAME_INFO.map(g=>`<div class="game-tile"><div>${g.icon}</div><strong>${g.name}</strong><span>${g.timer?'⏱ مؤقت تلقائي':'💬 وقت مفتوح'}</span><p class="small-note">${g.desc}</p></div>`).join('');$('singleGame').innerHTML=GAME_INFO.map(g=>`<option value="${g.id}">${g.name}</option>`).join('');$('contentGame').innerHTML=GAME_INFO.map(g=>`<option value="${g.id}">${g.name}</option>`).join('')}
+function syncSetup(){ $('teamCount').value=state.teams.length;$('defaultDuration').value=String(state.duration);document.querySelector(`input[name="mode"][value="${state.mode}"]`).checked=true;$('singleGameField').style.display=state.mode==='single'?'block':'none';$('singleGame').value=state.single;renderTeamsEditor();renderGamePicker()}
+function gameDuration(id){return id==='dots'?30:id==='secret'?45:id==='syn'?20:45}
+function activeDuration(id){return state.duration||gameDuration(id)}
+function getDeck(id){let base=(BANK[id]||[]).map(x=>({...x}));state.custom.filter(x=>x.game===id).forEach(x=>base.push({text:x.text,extra:x.extra,custom:true}));return base}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function renderScoreboard(){ $('scoreboard').innerHTML=state.teams.map((t,i)=>`<div class="score-card" style="--team:${t.color}"><div class="score-name">${esc(t.icon)} ${esc(t.name)}</div><div class="score-num">${t.score}</div><div class="score-controls"><button class="btn-olive" data-score="${i}" data-delta="1">＋1</button><button class="btn-soft" data-score="${i}" data-delta="-1">−1</button></div></div>`).join('');$('activeTeam').innerHTML=state.teams.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('')}
+function addScore(i,delta){if(!state.teams[i])return;state.teams[i].score=Math.max(0,state.teams[i].score+delta);save();renderScoreboard();sound(delta>0?'point':'click');if(delta>0)toast('أُضيفت نقطة! أحسنتم ⭐')}
+function setGame(id){stopTimer();state.currentGame=id;state.deck=shuffle(getDeck(id));state.cardIndex=0;state.currentCard=null;state.answerShown=false;state.scoredThisCard=false;state.optionalTimer=false;renderGame();nextCard()}
+function renderGame(){const g=GAME_INFO.find(x=>x.id===state.currentGame);$('gameLabel').textContent=g.name;$('roundHeading').textContent=`الجولة ${state.round}`;$('roundSub').textContent=g.timer?'تحدٍّ سريع • المؤقت يعمل تلقائياً':'جولة إبداعية • لا يوجد وقت إجباري';$('wrongDot').style.display=state.currentGame==='dots'?'inline-block':'none';$('revealWord').style.display=state.currentGame==='syn'?'inline-block':'none';$('showAnswer').style.display='inline-block';$('optionalTimer').style.display=g.timer?'none':'inline-block';$('timerControls').style.display='none';$('timerWrap').classList.remove('visible');$('answerArea').innerHTML='';$('wordTrio').innerHTML='';$('challengeTitle').textContent='استعدّوا للتحدّي!';$('challengeDetail').textContent='اضغطوا على تبديل البطاقة لعرض أول تحدٍّ.'}
+function stopTimer(){if(state.timerId)clearInterval(state.timerId);state.timerId=null;state.timerRunning=false}
+function setupTimer(seconds,show=true){stopTimer();state.timerTotal=seconds;state.remaining=seconds;$('timerNumber').textContent=seconds;$('timerProgress').style.strokeDashoffset=0;$('timerWrap').classList.toggle('visible',show);$('timerWrap').classList.remove('warning','danger');$('timerControls').style.display=show?'flex':'none';$('timerStart').disabled=false;$('timerPause').disabled=true}
+function startTimer(){if(state.timerRunning||state.remaining<=0)return;state.timerRunning=true;$('timerStart').disabled=true;$('timerPause').disabled=false;state.timerId=setInterval(()=>{state.remaining--;const r=Math.max(0,state.remaining);$('timerNumber').textContent=r;$('timerProgress').style.strokeDashoffset=283*(1-r/state.timerTotal);$('timerWrap').classList.toggle('warning',r<=5&&r>3);$('timerWrap').classList.toggle('danger',r<=3);if(r<=5&&r>0)sound('tick');if(r<=0){stopTimer();$('timerStart').disabled=true;$('timerPause').disabled=true;sound('end');toast('انتهى الوقت! 👏')}},1000)}
+function nextCard(){stopTimer();if(!state.deck.length)state.deck=shuffle(getDeck(state.currentGame));if(state.cardIndex>=state.deck.length){state.deck=shuffle(getDeck(state.currentGame));state.cardIndex=0;toast('انتهت البطاقات، بدأنا مجموعة جديدة!')}state.currentCard=state.deck[state.cardIndex++];state.answerShown=false;state.scoredThisCard=false;const c=state.currentCard,id=state.currentGame; $('answerArea').innerHTML='';$('wordTrio').innerHTML='';$('revealWord').textContent=id==='syn'?'إظهار أمثلة للإجابة':'إظهار أمثلة للإجابة';$('showAnswer').textContent=(id==='syn'?'إظهار أمثلة للإجابة':id==='story'?'عرض الكلمات الثلاث':id==='dipl'?'عرض تلميح / إجابة':'إظهار الإجابة');
+ if(id==='dots'){$('challengeTitle').textContent=c.text;$('challengeDetail').textContent='تجنّبوا كل حرف منقوط في الإجابة! إذا زلّ اللسان، اضغطوا «زلّة نقطة». إذا كان التحدي وصفاً، فليكن الوصف بلا حروف منقوطة أيضاً.';setupTimer(activeDuration(id),true)}
+ else if(id==='secret'){$('challengeTitle').textContent='الكلمة السرية';$('challengeDetail').textContent='يراها المتحدث فقط! صفها لفريقك دون أن تنطقها أو تنطق جذرها.';$('answerArea').innerHTML=`<div class="reveal-answer"><span id="secretWord" class="hidden-word">${esc(c.text)}</span></div><button class="btn-soft" id="toggleSecret" style="margin-top:9px">👁 إظهار الكلمة للمتحدث</button>`;$('toggleSecret').onclick=()=>{const w=$('secretWord');w.classList.toggle('hidden-word');$('toggleSecret').textContent=w.classList.contains('hidden-word')?'👁 إظهار الكلمة للمتحدث':'🙈 إخفاء الكلمة'};setupTimer(activeDuration(id),true)}
+ else if(id==='syn'){$('challengeTitle').textContent=c.text;$('challengeDetail').textContent='اذكروا مرادفاً فصيحاً جميلاً لهذه الكلمة.';setupTimer(activeDuration(id),true)}
+ else if(id==='dipl'){$('challengeTitle').textContent=c.text;$('challengeDetail').textContent='قدّموا رداً فصيحاً لطيفاً ومضحكاً، ثم دعوا الحضور يصوّتون للأفضل.';setupTimer(45,state.optionalTimer)}
+ else if(id==='story'){const words=shuffle(getDeck('story')).slice(0,3).map(x=>x.text);$('challengeTitle').textContent='اصنعوا حكاية لا تُنسى!';$('challengeDetail').textContent='استخدموا الكلمات الثلاث كلها في جملة أو قصة قصيرة مرحة.';$('wordTrio').innerHTML=words.map(w=>`<span class="word-chip">${esc(w)}</span>`).join('');setupTimer(45,state.optionalTimer)}
+ else if(id==='proverb'){$('challengeTitle').textContent=c.text;$('challengeDetail').textContent='أكملوا المثل العربي، ثم اكشفوا الإجابة للتحقق.';setupTimer(45,state.optionalTimer)}
+ $('optionalTimer').textContent=state.optionalTimer?'إخفاء المؤقت':'⏱ تفعيل مؤقت ٤٥ ثانية';save();sound('click')}
+function toggleOptionalTimer(){state.optionalTimer=!state.optionalTimer;if(state.optionalTimer)setupTimer(45,true);else setupTimer(45,false);$('optionalTimer').textContent=state.optionalTimer?'إخفاء المؤقت':'⏱ تفعيل مؤقت ٤٥ ثانية'}
+function revealExtra(){
+ if(!state.currentCard)return;
+ const id=state.currentGame,c=state.currentCard;
+ let extra=c.extra||'لا توجد إجابة نموذجية ثابتة؛ يُحكم على الإجابة بالاتفاق أو تصويت الحضور.';
+ if(id==='secret')extra='الكلمة المطلوبة: '+c.text;
+ if(id==='story')extra='الكلمات المطلوبة: '+$('wordTrio').innerText+' — المطلوب ربط الكلمات الثلاث في قصة قصيرة.';
+ if(id==='dipl')extra='إجابة مقترحة: ردّ فصيح لطيف ومرح يحفظ الودّ ويحوّل الموقف إلى ابتسامة.';
+ if(id==='dots')extra=c.extra?('مثال إجابة: '+c.extra):'الإجابة الصحيحة يجب أن تخلو تماماً من الحروف المنقوطة.';
+ $('answerArea').innerHTML=`<div class="reveal-answer">${esc(extra)}</div>`;
+ state.answerShown=true;sound('click');
+}
+function renderContentList(){const list=$('customList');if(!state.custom.length){list.innerHTML='<p class="small-note">لم تضيفوا بطاقات بعد.</p>';return}list.innerHTML=state.custom.map((x,i)=>`<div class="custom-item"><span><b>${esc(GAME_INFO.find(g=>g.id===x.game)?.name||'')}</b> — ${esc(x.text)}</span><button class="btn-danger" data-delete="${i}">حذف</button></div>`).join('')}
+function openContent(){renderContentList();$('contentGame').value=state.currentGame||'dots';showScreen('contentScreen')}
+function finish(){stopTimer();const sorted=[...state.teams].sort((a,b)=>b.score-a.score);$('finalRanks').innerHTML=sorted.map((t,i)=>`<div class="winner-row"><div class="rank">${['🥇','🥈','🥉','٤'][i]}</div><div>${esc(t.icon)} ${esc(t.name)}</div><div>${t.score} نقطة</div></div>`).join('');showScreen('finalScreen');save()}
+function resetSession(){if(!confirm('هل تريدون إعادة ضبط الجلسة؟ ستُصفّر النقاط وتبقى البطاقات المضافة والإعدادات محفوظة.'))return;stopTimer();state.teams.forEach(t=>t.score=0);state.round=1;save();renderScoreboard();showScreen('setupScreen');toast('تمت إعادة ضبط النقاط والجلسة')}
+function startSession(){const count=+$('teamCount').value;const teams=[];for(let i=0;i<count;i++){const name=document.querySelector(`[data-team-name="${i}"]`)?.value.trim()||`الفريق ${i+1}`;const color=document.querySelector(`[data-team-color="${i}"]`)?.value||'#758257';const icon=document.querySelector(`[data-team-icon="${i}"]`)?.value.trim()||'⭐';teams.push({name,color,icon,score:0})}state.teams=teams;state.duration=+$('defaultDuration').value;state.mode=document.querySelector('input[name="mode"]:checked').value;state.single=$('singleGame').value;state.round=1;save();renderScoreboard();showScreen('gameScreen');setGame(state.mode==='single'?state.single:'dots')}
+$('teamCount').addEventListener('change',renderTeamsEditor);
+document.querySelectorAll('input[name="mode"]').forEach(x=>x.addEventListener('change',()=>{$('singleGameField').style.display=x.value==='single'&&x.checked?'block':'none'}));
+$('startSession').onclick=startSession;
+$('scoreboard').addEventListener('click',e=>{const b=e.target.closest('[data-score]');if(b)addScore(+b.dataset.score,+b.dataset.delta)});
+$('awardPoint').onclick=()=>addScore(+$('activeTeam').value,1);
+$('wrongDot').onclick=()=>{addScore(+$('activeTeam').value,-1);toast('زلّة نقطة! انتبهوا للحروف المنقوطة 😄')};
+$('timerStart').onclick=()=>{sound('click');startTimer()};
+$('timerPause').onclick=()=>{stopTimer();$('timerStart').disabled=false;$('timerPause').disabled=true;sound('click')};
+$('timerReset').onclick=()=>{setupTimer(state.timerTotal,true);sound('click')};
+$('optionalTimer').onclick=toggleOptionalTimer;
+$('nextCard').onclick=nextCard;
+$('nextRound').onclick=()=>{state.round++;if(state.mode==='mix'){const idx=GAME_INFO.findIndex(g=>g.id===state.currentGame);setGame(GAME_INFO[(idx+1)%GAME_INFO.length].id)}else{setGame(state.single)}renderScoreboard()};
+$('revealWord').onclick=revealExtra;$('showAnswer').onclick=revealExtra;
+$('answerCorrect').onclick=()=>{
+ if(!state.currentCard)return;
+ if(state.scoredThisCard){toast('تم احتساب نتيجة هذه البطاقة بالفعل');return}
+ state.scoredThisCard=true;
+ addScore(+$('activeTeam').value,1);
+ toast('إجابة صحيحة! أُضيفت نقطة للفريق ✓');
+};
+$('answerWrong').onclick=()=>{
+ if(!state.currentCard)return;
+ if(state.scoredThisCard){toast('تم تسجيل نتيجة هذه البطاقة بالفعل');return}
+ state.scoredThisCard=true;
+ sound('click');
+ toast('إجابة غير صحيحة؛ لا تُضاف نقطة ✕');
+};
+
+$('finishSession').onclick=finish;
+$('backSetup').onclick=()=>{stopTimer();syncSetup();showScreen('setupScreen')};
+$('contentOpen').onclick=openContent;$('manageFromGame').onclick=openContent;
+$('contentBack').onclick=()=>showScreen('gameScreen');
+$('addContent').onclick=()=>{const text=$('contentText').value.trim();if(!text){toast('اكتبوا نص البطاقة أولاً');return}state.custom.push({game:$('contentGame').value,text,extra:$('contentExtra').value.trim()});save();$('contentText').value='';$('contentExtra').value='';renderContentList();toast('حُفظت البطاقة بنجاح')};
+$('customList').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(b){state.custom.splice(+b.dataset.delete,1);save();renderContentList()}});
+$('soundToggle').onclick=()=>{state.muted=!state.muted;$('soundToggle').textContent=state.muted?'🔇 الصوت مكتوم':'🔊 الصوت يعمل';save();if(!state.muted)sound('click')};
+$('resetSession').onclick=resetSession;
+$('playAgain').onclick=()=>{state.teams.forEach(t=>t.score=0);state.round=1;save();syncSetup();showScreen('setupScreen')};
+$('finalToSetup').onclick=()=>{syncSetup();showScreen('setupScreen')};
+$('finalToSetup').onclick=()=>{syncSetup();showScreen('setupScreen')};
+load();syncSetup();$('soundToggle').textContent=state.muted?'🔇 الصوت مكتوم':'🔊 الصوت يعمل';
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("تعذر تسجيل وضع عدم الاتصال", err));
+  });
+}
+</script>
+</body>
+</html>
